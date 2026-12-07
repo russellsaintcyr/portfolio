@@ -48,6 +48,7 @@ interface Top40Data {
   };
   stats?: import('@/lib/top40-stats').Top40Stats;
   tracks?: Top40Track[];
+  contentUnavailable?: boolean;
 }
 
 interface Top40Props {
@@ -61,6 +62,7 @@ interface Top40Props {
 
 export default function Top40({ data, originalData, canEdit: serverCanEdit = false, prevYear = null, nextYear = null, tokenParam = '' }: Top40Props) {
   const [canEdit, setCanEdit] = useState(serverCanEdit);
+  const canEditContent = canEdit && !data.contentUnavailable;
   const [isEditingDescription, setIsEditingDescription] = useState(false);
   const [isEditingLyrics, setIsEditingLyrics] = useState(false);
   const [description, setDescription] = useState(sanitizeHtml(data.description));
@@ -302,6 +304,12 @@ export default function Top40({ data, originalData, canEdit: serverCanEdit = fal
           My Top Songs of {data.year}
         </h1>
 
+        {data.contentUnavailable && (
+          <div role="alert" className="mb-6 rounded-lg border border-amber-400 bg-amber-50 p-4 text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+            The description and lyrics are temporarily unavailable. Please try again later.
+          </div>
+        )}
+
         {data.coverImage && (
           <div className="mb-8 flex justify-center items-center px-4 py-4">
             <div className="max-w-[500px] w-full top40-cover-image" dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.coverImage) }} />
@@ -493,9 +501,9 @@ export default function Top40({ data, originalData, canEdit: serverCanEdit = fal
 
         {data.tracks && <TrackList tracks={data.tracks} />}
 
-        {(description.trim() || canEdit) && (
+        {(description.trim() || canEditContent) && (
           <div className="mb-8">
-            {canEdit && !isEditingDescription && (
+            {canEditContent && !isEditingDescription && (
               <button
                 onClick={() => {
                   // Clear localStorage when opening editor to ensure fresh start
@@ -508,7 +516,7 @@ export default function Top40({ data, originalData, canEdit: serverCanEdit = fal
               </button>
             )}
 
-            {canEdit && isEditingDescription ? (
+            {canEditContent && isEditingDescription ? (
               <Top40Editor
                 initialContent={description}
                 year={data.year}
@@ -530,7 +538,7 @@ export default function Top40({ data, originalData, canEdit: serverCanEdit = fal
         )}
 
 
-        {canEdit && (
+        {canEditContent && (
           <div className="mb-8">
             {!isEditingLyrics && (
               <button

@@ -80,6 +80,7 @@ curl -X PUT http://localhost:3000/api/top40/2025 \
 
 ## Troubleshooting
 
+- If Redis cannot be reached or is slow, year pages still open and display a warning that their description and lyrics are unavailable. Editing is disabled until the content loads successfully; check the Redis connection and reload the page.
 - **"Redis not available"** in console: Make sure `.env.local` has `REDIS_URL` set
 - **Data not persisting**: Check that `REDIS_URL` environment variable is set in Vercel dashboard
 - **Still using JSON files**: Redis might not be configured - check `REDIS_URL` environment variable

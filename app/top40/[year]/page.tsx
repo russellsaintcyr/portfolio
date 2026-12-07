@@ -40,6 +40,7 @@ interface Top40Data {
   };
   stats?: import('@/lib/top40-stats').Top40Stats;
   tracks?: Top40Track[];
+  contentUnavailable?: boolean;
 }
 
 function getCoverImageUrl(coverImage: string): string {
@@ -69,14 +70,14 @@ async function getTop40Data(year: number): Promise<Top40Data | null> {
     const hasLyrics = metadata.hasLyrics ?? false;
     
     let contentData: Partial<Top40Data> | null = null;
+    let contentUnavailable = false;
     
     // Only check Redis if the JSON indicates there's content to retrieve
     if (hasDescription || hasLyrics) {
       try {
-        const { getRedisClient } = await import('@/lib/redis');
-        const redis = await getRedisClient();
+        const { getRedisValue } = await import('@/lib/redis');
         const key = `top40:${year}`;
-        const dataStr = await redis.get(key);
+        const dataStr = await getRedisValue(key);
         if (dataStr) {
           contentData = JSON.parse(dataStr) as Partial<Top40Data>;
           // Clean &nbsp; from description
@@ -93,6 +94,7 @@ async function getTop40Data(year: number): Promise<Top40Data | null> {
         }
       } catch (redisError) {
         console.error('Redis read error:', redisError);
+        contentUnavailable = true;
         // If Redis fails, we'll still allow the page to render with empty content
         // as long as the year is enabled in index.json
       }
@@ -114,6 +116,7 @@ async function getTop40Data(year: number): Promise<Top40Data | null> {
       playlists: metadata?.playlists || undefined,
       stats: stats || undefined,
       tracks: getYearTracks(year) || undefined,
+      contentUnavailable,
     };
     
     return mergedData;
