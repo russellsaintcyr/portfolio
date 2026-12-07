@@ -1,5 +1,13 @@
 [
   {
+    "imageSrc": "top40-2026.jpeg",
+    "imageAlt": "Russell's Top 40 2026 cover artwork",
+    "title": "My Annual Top 40",
+    "description": "Explore my favorite songs from each year, with playlists across streaming services, personal reflections, lyrics, and listening statistics.",
+    "skills": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redis", "Recharts"],
+    "projectUrl": "/top40"
+  },
+  {
     "imageSrc": "brianstcyr_portfolio_700x416.webp",
     "imageAlt": "Screenshot of Brian St. Cyr Portfolio",
     "title": "Brian St. Cyr Portfolio",

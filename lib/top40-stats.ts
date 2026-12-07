@@ -25,7 +25,14 @@ export interface ArtistByGenre {
   artists: string[];
 }
 
+export type LanguageBreakdown = {
+  language: string;
+  count: number;
+};
+
 export interface Top40Stats {
+  attribution?: string;
+  languages?: LanguageBreakdown[];
   yearOfRelease?: YearOfRelease[];
   artistsByCountry?: ArtistByCountry[];
   artistsByRegion?: ArtistByRegion[];

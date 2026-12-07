@@ -1,4 +1,5 @@
 import ImageWrapper from './ImageWrapper';
+import Link from 'next/link';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 
 interface ProjectProps {
@@ -11,6 +12,7 @@ interface ProjectProps {
   githubRepoUrl?: string;
   showLiveDemo?: boolean;
   liveDemoUrl?: string;
+  projectUrl?: string;
 }
 
 export default function Project({
@@ -23,6 +25,7 @@ export default function Project({
   githubRepoUrl,
   showLiveDemo = false,
   liveDemoUrl,
+  projectUrl,
 }: ProjectProps) {
   return (
     <div className="group flex flex-col gap-4 bg-white dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
@@ -50,6 +53,14 @@ export default function Project({
         </div>
       </div>
       <div className="flex items-center gap-4 mt-2">
+        {projectUrl && (
+          <Link
+            className="flex items-center gap-2 text-primary font-semibold text-sm transition-all duration-200 hover:text-primary/80 hover:underline hover:scale-105 active:scale-95 active:text-primary/60"
+            href={projectUrl}
+          >
+            View Project
+          </Link>
+        )}
         {showLiveDemo && liveDemoUrl && (
           <a 
             className="flex items-center gap-2 text-primary font-semibold text-sm transition-all duration-200 hover:text-primary/80 hover:underline hover:scale-105 active:scale-95 active:text-primary/60" 

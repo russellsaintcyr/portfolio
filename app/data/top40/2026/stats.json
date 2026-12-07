@@ -1,0 +1,114 @@
+{
+  "attribution": "Track details from the supplied 2026 playlist breakdown; language counts from the supplied chart.",
+  "languages": [
+    { "language": "English", "count": 23 },
+    { "language": "Instrumental", "count": 11 },
+    { "language": "French", "count": 5 },
+    { "language": "Spanish", "count": 1 }
+  ],
+  "yearOfRelease": [
+    { "year": 2026, "count": 12 },
+    { "year": 2025, "count": 7 },
+    { "year": 2017, "count": 3 },
+    { "year": 2016, "count": 2 },
+    { "year": 1984, "count": 2 },
+    { "year": 2023, "count": 1 },
+    { "year": 2022, "count": 1 },
+    { "year": 2019, "count": 1 },
+    { "year": 2014, "count": 1 },
+    { "year": 2012, "count": 1 },
+    { "year": 2011, "count": 1 },
+    { "year": 2005, "count": 1 },
+    { "year": 2002, "count": 1 },
+    { "year": 1993, "count": 1 },
+    { "year": 1983, "count": 1 },
+    { "year": 1982, "count": 1 },
+    { "year": 1979, "count": 1 },
+    { "year": 1978, "count": 1 },
+    { "year": 1977, "count": 1 }
+  ],
+  "artistsByCountry": [
+    {
+      "country": "Canada",
+      "count": 11,
+      "flag": "https://flagcdn.com/w40/ca.png",
+      "artists": ["Angine de Poitrine", "April Wine", "Arcade Fire", "Charlotte Cardin", "Dolbie Stéréo", "Jean-Michel Blais", "Jean-Michel Blais & CFCF", "Patsy Gallant", "Stephan Moccio & Branford Marsalis", "Toronto", "Wolf Parade"]
+    },
+    {
+      "country": "United States",
+      "count": 10,
+      "flag": "https://flagcdn.com/w40/us.png",
+      "artists": ["Brad Mehldau", "Disco Lines & Tinashe", "Donna Summer", "Eric Whitacre, Eric Whitacre Singers & Emma Denton", "Matt Maeson", "Philip Glass & Amon Tobin", "René Marie", "Sea Level", "Zebra", "sombr"]
+    },
+    {
+      "country": "United Kingdom",
+      "count": 7,
+      "flag": "https://flagcdn.com/w40/gb.png",
+      "artists": ["Depeche Mode", "Harry Styles", "Luciana, Static Revenger & Richard Vission", "Max Richter", "RAYE", "Tom Odell"]
+    },
+    {
+      "country": "France",
+      "count": 6,
+      "flag": "https://flagcdn.com/w40/fr.png",
+      "artists": ["Catastrophe & Les Kids", "Jason Del Campo", "Les Rita Mitsouko", "Sam Sauvage", "Yann Tiersen"]
+    },
+    {
+      "country": "Iceland",
+      "count": 2,
+      "flag": "https://flagcdn.com/w40/is.png",
+      "artists": ["Ólafur Arnalds", "Ólafur Arnalds & Nanna"]
+    },
+    {
+      "country": "Bulgaria",
+      "count": 1,
+      "flag": "https://flagcdn.com/w40/bg.png",
+      "artists": ["Dara"]
+    },
+    {
+      "country": "Dominican Republic",
+      "count": 1,
+      "flag": "https://flagcdn.com/w40/do.png",
+      "artists": ["Letón Pé"]
+    },
+    {
+      "country": "Germany",
+      "count": 1,
+      "flag": "https://flagcdn.com/w40/de.png",
+      "artists": ["Moderat"]
+    },
+    {
+      "country": "Sweden",
+      "count": 1,
+      "flag": "https://flagcdn.com/w40/se.png",
+      "artists": ["Viagra Boys"]
+    }
+  ],
+  "artistsByRegion": [
+    {
+      "region": "North America",
+      "count": 22,
+      "artists": ["Angine de Poitrine", "April Wine", "Arcade Fire", "Brad Mehldau", "Charlotte Cardin", "Disco Lines & Tinashe", "Dolbie Stéréo", "Donna Summer", "Eric Whitacre, Eric Whitacre Singers & Emma Denton", "Jean-Michel Blais", "Jean-Michel Blais & CFCF", "Letón Pé", "Matt Maeson", "Patsy Gallant", "Philip Glass & Amon Tobin", "René Marie", "Sea Level", "Stephan Moccio & Branford Marsalis", "Toronto", "Wolf Parade", "Zebra", "sombr"]
+    },
+    {
+      "region": "Europe",
+      "count": 18,
+      "artists": ["Catastrophe & Les Kids", "Dara", "Depeche Mode", "Harry Styles", "Jason Del Campo", "Les Rita Mitsouko", "Luciana, Static Revenger & Richard Vission", "Max Richter", "Moderat", "RAYE", "Sam Sauvage", "Tom Odell", "Viagra Boys", "Yann Tiersen", "Ólafur Arnalds", "Ólafur Arnalds & Nanna"]
+    }
+  ],
+  "artistsByGenre": [
+    { "genre": "Classical Crossover", "count": 6, "artists": ["Jason Del Campo", "Jean-Michel Blais", "Max Richter", "Stephan Moccio & Branford Marsalis", "Ólafur Arnalds", "Ólafur Arnalds & Nanna"] },
+    { "genre": "Pop", "count": 6, "artists": ["Catastrophe & Les Kids", "Charlotte Cardin", "Donna Summer", "Harry Styles", "RAYE", "sombr"] },
+    { "genre": "Rock", "count": 5, "artists": ["Angine de Poitrine", "April Wine", "Depeche Mode", "Sea Level", "Toronto"] },
+    { "genre": "Alternative", "count": 4, "artists": ["Arcade Fire", "Matt Maeson", "Tom Odell", "Wolf Parade"] },
+    { "genre": "Electronic", "count": 4, "artists": ["Dolbie Stéréo", "Jean-Michel Blais & CFCF", "Moderat", "Philip Glass & Amon Tobin"] },
+    { "genre": "French Pop", "count": 3, "artists": ["Les Rita Mitsouko", "Patsy Gallant", "Sam Sauvage"] },
+    { "genre": "Dance", "count": 2, "artists": ["Dara", "Disco Lines & Tinashe"] },
+    { "genre": "House", "count": 2, "artists": ["Letón Pé", "Luciana, Static Revenger & Richard Vission"] },
+    { "genre": "Jazz", "count": 2, "artists": ["Brad Mehldau", "René Marie"] },
+    { "genre": "Soundtrack", "count": 2, "artists": ["Yann Tiersen"] },
+    { "genre": "Classical", "count": 1, "artists": ["Eric Whitacre, Eric Whitacre Singers & Emma Denton"] },
+    { "genre": "Hard Rock", "count": 1, "artists": ["Zebra"] },
+    { "genre": "Punk", "count": 1, "artists": ["Viagra Boys"] },
+    { "genre": "R&B/Soul", "count": 1, "artists": ["RAYE"] }
+  ]
+}

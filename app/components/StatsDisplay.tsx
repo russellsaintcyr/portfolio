@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip, type PieLabelRenderProps } from 'recharts';
 import type { Top40Stats, YearOfRelease, ArtistByCountry, ArtistByRegion, ArtistByGenre } from '@/lib/top40-stats';
 
 interface StatsDisplayProps {
@@ -42,6 +42,88 @@ const getChartColors = (isDark: boolean) => {
     ];
   }
 };
+
+const breakdownColors = ['#2563eb', '#6366f1', '#ec4899', '#f59e0b', '#047857', '#0369a1'];
+
+function renderBreakdownLabel({ cx, cy, middleRadius, midAngle, percent, value }: PieLabelRenderProps) {
+  if (typeof cx !== 'number' || typeof cy !== 'number' || middleRadius === undefined || midAngle === undefined || percent === undefined || percent < 0.05) {
+    return null;
+  }
+
+  const angle = -midAngle * Math.PI / 180;
+  const x = cx + middleRadius * Math.cos(angle);
+  const y = cy + middleRadius * Math.sin(angle);
+
+  return (
+    <text x={x} y={y} fill="white" textAnchor="middle" dominantBaseline="central" fontSize={14}>
+      <tspan x={x} dy="-0.5em">{Math.round(percent * 1000) / 10}%</tspan>
+      <tspan x={x} dy="1.2em">({value})</tspan>
+    </text>
+  );
+}
+
+function BreakdownChart({ title, data, isDark }: {
+  title: string;
+  data: { name: string; count: number }[];
+  isDark: boolean;
+}) {
+  const total = data.reduce((sum, item) => sum + item.count, 0);
+  if (total <= 0) return null;
+
+  return (
+    <div>
+      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1 text-center">
+        {title}
+      </h3>
+      <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+        <div className="relative w-full max-w-[360px] aspect-square">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={data}
+                nameKey="name"
+                dataKey="count"
+                innerRadius="48%"
+                outerRadius="88%"
+                label={renderBreakdownLabel}
+                labelLine={false}
+                stroke={isDark ? '#111827' : '#ffffff'}
+              >
+                {data.map((item, index) => (
+                  <Cell key={item.name} fill={breakdownColors[index % breakdownColors.length]} />
+                ))}
+              </Pie>
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: isDark ? '#1f2937' : '#ffffff',
+                  border: `1px solid ${isDark ? '#374151' : '#e5e7eb'}`,
+                  borderRadius: '8px',
+                  color: isDark ? '#ffffff' : '#111827',
+                }}
+              />
+            </PieChart>
+          </ResponsiveContainer>
+          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-gray-900 dark:text-white">
+            <span className="text-3xl font-semibold">{total}</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">TRACKS</span>
+          </div>
+        </div>
+        <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+          {data.map((item, index) => (
+            <li key={item.name} className="flex items-center gap-2">
+              <span
+                className="w-6 h-2 shrink-0"
+                style={{ backgroundColor: breakdownColors[index % breakdownColors.length] }}
+                aria-hidden="true"
+              />
+              <span>{item.name} — {item.count} {item.count === 1 ? 'track' : 'tracks'} ({Math.round(item.count / total * 1000) / 10}%)</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 export default function StatsDisplay({ stats }: StatsDisplayProps) {
   const [isDark, setIsDark] = useState(false);
@@ -85,6 +167,15 @@ export default function StatsDisplay({ stats }: StatsDisplayProps) {
   }, []);
 
   const colors = getChartColors(isDark);
+  const languages = (stats.languages ?? []).map(({ language, count }) => ({ name: language, count }));
+  const decadeCounts = new Map<number, number>();
+  for (const { year, count } of stats.yearOfRelease ?? []) {
+    const decade = Math.floor(year / 10) * 10;
+    decadeCounts.set(decade, (decadeCounts.get(decade) ?? 0) + count);
+  }
+  const decades = Array.from(decadeCounts, ([decade, count]) => ({ decade, count }))
+    .sort((a, b) => b.decade - a.decade)
+    .map(({ decade, count }) => ({ name: `${decade}s`, count }));
 
   // Calculate total for Year of Release
   const calculateYearStats = (years: YearOfRelease[]) => {
@@ -114,6 +205,7 @@ export default function StatsDisplay({ stats }: StatsDisplayProps) {
         Nerdy Stats
       </h2>
       <div className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm rounded-lg p-6 space-y-12">
+        {languages.length > 0 && <BreakdownChart title="Language & Instrumental" data={languages} isDark={isDark} />}
         {/* Year of Release */}
         {stats.yearOfRelease && stats.yearOfRelease.length > 0 && (
           <div>
@@ -196,6 +288,8 @@ export default function StatsDisplay({ stats }: StatsDisplayProps) {
             })()}
           </div>
         )}
+
+        {decades.length > 0 && <BreakdownChart title="Decade of Release" data={decades} isDark={isDark} />}
 
         {/* Artists by Country */}
         {stats.artistsByCountry && stats.artistsByCountry.length > 0 && (
@@ -442,7 +536,7 @@ export default function StatsDisplay({ stats }: StatsDisplayProps) {
             </div>
           </>
         )}
-        <div className="text-center text-gray-700 dark:text-gray-300 text-sm">Musician metadata provided by MusicBrainz</div>
+        <div className="text-center text-gray-700 dark:text-gray-300 text-sm">{stats.attribution ?? 'Musician metadata provided by MusicBrainz'}</div>
       </div>
     </div>
   );
