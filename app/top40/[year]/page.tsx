@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import Top40 from '../../components/Top40';
-import { getYearMetadata, getAdjacentYears } from '@/lib/top40-index';
+import { getIndexConfig, getYearMetadata, getAdjacentYears } from '@/lib/top40-index';
 import { getYearStats } from '@/lib/top40-stats';
 import type { Metadata } from 'next';
 
@@ -38,6 +38,12 @@ interface Top40Data {
     };
   };
   stats?: import('@/lib/top40-stats').Top40Stats;
+}
+
+function getCoverImageUrl(coverImage: string): string {
+  return coverImage.startsWith('/') && !coverImage.startsWith('//')
+    ? `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${coverImage}`
+    : coverImage;
 }
 
 async function getTop40Data(year: number): Promise<Top40Data | null> {
@@ -99,7 +105,7 @@ async function getTop40Data(year: number): Promise<Top40Data | null> {
     const mergedData: Top40Data = {
       year,
       coverImage: metadata?.coverImage 
-        ? `<img src="${metadata.coverImage}" alt="Top 40 ${year} Cover" />`
+        ? `<img src="${getCoverImageUrl(metadata.coverImage)}" alt="Top 40 ${year} Cover" />`
         : undefined,
       description: contentData?.description || '',
       lyrics: contentData?.lyrics || [],
@@ -119,8 +125,8 @@ async function getTop40Data(year: number): Promise<Top40Data | null> {
 export const dynamic = 'force-dynamic';
 
 export async function generateStaticParams() {
-  const years = Array.from({ length: 6 }, (_, i) => 2025 - i); // 2025 to 2020
-  return years.map((year) => ({
+  const config = getIndexConfig();
+  return (config?.years.filter(({ enabled }) => enabled) || []).map(({ year }) => ({
     year: year.toString(),
   }));
 }
@@ -180,7 +186,7 @@ export async function generateMetadata({
   
   // Get cover image URL for Open Graph
   const coverImageUrl = metadata?.coverImage 
-    ? new URL(metadata.coverImage, process.env.NEXT_PUBLIC_SITE_URL || 'https://russellsaintcyr.com').toString()
+    ? new URL(getCoverImageUrl(metadata.coverImage), process.env.NEXT_PUBLIC_SITE_URL || 'https://russellsaintcyr.com').toString()
     : undefined;
   
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://russellsaintcyr.com';
@@ -253,7 +259,7 @@ export default async function Top40YearPage({
   const { prev, next } = getAdjacentYears(yearNum);
   const tokenParam = token ? `?token=${encodeURIComponent(token)}` : '';
   const metadata = getYearMetadata(yearNum);
-  const coverImageUrl = metadata?.coverImage || null;
+  const coverImageUrl = metadata?.coverImage ? getCoverImageUrl(metadata.coverImage) : null;
 
   return (
     <div 
