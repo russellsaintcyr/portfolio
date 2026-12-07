@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
           protocol: 'https',
           hostname: 'image-cdn-fa.spotifycdn.com',
         },
+        {
+          protocol: 'https',
+          hostname: 'is1-ssl.mzstatic.com',
+        },
       ],
     },
     env: {
@@ -34,6 +38,10 @@ const nextConfig: NextConfig = {
         {
           protocol: 'https',
           hostname: 'image-cdn-fa.spotifycdn.com',
+        },
+        {
+          protocol: 'https',
+          hostname: 'is1-ssl.mzstatic.com',
         },
         {
           protocol: 'https',

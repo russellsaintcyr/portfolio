@@ -8,10 +8,12 @@ import Top40Editor from './Top40Editor';
 import LyricsEditor from './LyricsEditor';
 import LyricsCarousel from './LyricsCarousel';
 import StatsDisplay from './StatsDisplay';
+import TrackList from './TrackList';
 import TechStack from './TechStack';
 import Toast from './Toast';
 import { captureEvent } from '@/lib/posthog';
 import { sanitizeHtml, sanitizeEmbed } from '@/lib/sanitize-html';
+import type { Top40Track } from '@/lib/top40-tracks';
 
 interface Lyric {
   artist: string;
@@ -45,6 +47,7 @@ interface Top40Data {
     };
   };
   stats?: import('@/lib/top40-stats').Top40Stats;
+  tracks?: Top40Track[];
 }
 
 interface Top40Props {
@@ -487,6 +490,8 @@ export default function Top40({ data, originalData, canEdit: serverCanEdit = fal
             )}
           </div>
         )}
+
+        {data.tracks && <TrackList tracks={data.tracks} />}
 
         {(description.trim() || canEdit) && (
           <div className="mb-8">

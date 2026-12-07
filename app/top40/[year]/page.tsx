@@ -4,6 +4,7 @@ import Footer from '../../components/Footer';
 import Top40 from '../../components/Top40';
 import { getIndexConfig, getYearMetadata, getAdjacentYears } from '@/lib/top40-index';
 import { getYearStats } from '@/lib/top40-stats';
+import { getYearTracks, type Top40Track } from '@/lib/top40-tracks';
 import type { Metadata } from 'next';
 
 interface Lyric {
@@ -38,6 +39,7 @@ interface Top40Data {
     };
   };
   stats?: import('@/lib/top40-stats').Top40Stats;
+  tracks?: Top40Track[];
 }
 
 function getCoverImageUrl(coverImage: string): string {
@@ -111,6 +113,7 @@ async function getTop40Data(year: number): Promise<Top40Data | null> {
       lyrics: contentData?.lyrics || [],
       playlists: metadata?.playlists || undefined,
       stats: stats || undefined,
+      tracks: getYearTracks(year) || undefined,
     };
     
     return mergedData;

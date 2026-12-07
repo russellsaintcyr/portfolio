@@ -6,8 +6,7 @@
       "enabled": true,
       "playlists": {
         "spotify": {
-          "url": "https://open.spotify.com/playlist/3mLzXexVSekGaNnizQUXQc",
-          "embed": "<iframe data-testid=\"embed-iframe\" style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/playlist/3mLzXexVSekGaNnizQUXQc?utm_source=generator&si=83aafdc00cb64a8e\" width=\"100%\" height=\"352\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>"
+          "url": "https://open.spotify.com/playlist/3mLzXexVSekGaNnizQUXQc"
         },
         "youtubeMusic": {
           "url": "https://music.youtube.com/playlist?list=PLBEheQQTBlwA"
