@@ -3,14 +3,6 @@ import { describe, it, expect } from 'vitest'
 import SocialLinks from '@/app/components/SocialLinks'
 
 describe('SocialLinks Component', () => {
-  it('renders GitHub link with correct href', () => {
-    render(<SocialLinks />)
-    const githubLink = screen.getByLabelText('GitHub')
-    expect(githubLink).toHaveAttribute('href', 'https://github.com/russellsaintcyr')
-    expect(githubLink).toHaveAttribute('target', '_blank')
-    expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer')
-  })
-
   it('renders LinkedIn link with correct href', () => {
     render(<SocialLinks />)
     const linkedinLink = screen.getByLabelText('LinkedIn')
@@ -33,9 +25,10 @@ describe('SocialLinks Component', () => {
     expect(div).toHaveClass('space-x-6')
   })
 
-  it('renders both links', () => {
+  it('renders only the LinkedIn link', () => {
     render(<SocialLinks />)
     const links = screen.getAllByRole('link')
-    expect(links).toHaveLength(2)
+    expect(links).toHaveLength(1)
+    expect(links[0]).toHaveAccessibleName('LinkedIn')
   })
 })

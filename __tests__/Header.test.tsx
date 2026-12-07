@@ -8,10 +8,11 @@ describe('Header Component', () => {
     expect(screen.getByText('Russell Saint Cyr')).toBeInTheDocument()
   })
 
-  it('renders navigation links', () => {
+  it('links the name to home and includes LinkedIn navigation', () => {
     render(<Header />)
-    expect(screen.getByText('Home')).toBeInTheDocument()
-    expect(screen.getByText('Projects')).toBeInTheDocument()
-    expect(screen.getByText('About')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Russell Saint Cyr' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href', 'https://www.linkedin.com/in/russellsaintcyr/'
+    )
   })
 })
