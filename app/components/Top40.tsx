@@ -185,18 +185,6 @@ export default function Top40({ data, originalData, canEdit: serverCanEdit = fal
     return data.playlists?.youtubeMusic?.url || '';
   };
 
-  // Auto-select Spotify by default if available
-  useEffect(() => {
-    if (data.playlists && selectedPlaylist === null) {
-      const hasSpotify = (data.playlists.spotify?.embed && data.playlists.spotify.embed.trim() !== '') || hasSpotifyUrl();
-      
-      // Always select Spotify by default if available
-      if (hasSpotify) {
-        setSelectedPlaylist('spotify');
-      }
-    }
-  }, [data.playlists, selectedPlaylist]);
-
   const handleDescriptionPreview = (content: string) => {
     localStorage.setItem(descriptionKey, content);
     setDescription(content);
@@ -319,6 +307,22 @@ export default function Top40({ data, originalData, canEdit: serverCanEdit = fal
         {data.playlists && (
           <div className="mb-8">
             <div className="flex justify-center gap-6 mb-6">
+              {hasAppleMusic() && (
+                <div className="flex flex-col items-center">
+                  <span className="text-xs text-gray-600 dark:text-gray-400 mb-2">Apple</span>
+                  <button
+                    onClick={() => setSelectedPlaylist(selectedPlaylist === 'apple' ? null : 'apple')}
+                    className={`p-3 rounded-full transition-all group ${
+                      selectedPlaylist === 'apple'
+                        ? 'bg-pink-500 text-white scale-110'
+                        : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                    }`}
+                    aria-label="Apple Music"
+                  >
+                    <FaApple size={32} className={selectedPlaylist !== 'apple' ? 'group-hover:text-pink-500 dark:group-hover:text-pink-400 transition-colors' : ''} />
+                  </button>
+                </div>
+              )}
               {((data.playlists.spotify?.embed && data.playlists.spotify.embed.trim() !== '') || hasSpotifyUrl()) && (
                 <div className="flex flex-col items-center">
                   <span className="text-xs text-gray-600 dark:text-gray-400 mb-2">Spotify</span>
@@ -364,22 +368,6 @@ export default function Top40({ data, originalData, canEdit: serverCanEdit = fal
                     aria-label="YouTube Video"
                   >
                     <FaYoutube size={32} className={selectedPlaylist !== 'youtubeVideo' ? 'group-hover:text-red-500 dark:group-hover:text-red-400 transition-colors' : ''} />
-                  </button>
-                </div>
-              )}
-              {hasAppleMusic() && (
-                <div className="flex flex-col items-center">
-                  <span className="text-xs text-gray-600 dark:text-gray-400 mb-2">Apple</span>
-                  <button
-                    onClick={() => setSelectedPlaylist(selectedPlaylist === 'apple' ? null : 'apple')}
-                    className={`p-3 rounded-full transition-all group ${
-                      selectedPlaylist === 'apple'
-                        ? 'bg-pink-500 text-white scale-110'
-                        : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
-                    }`}
-                    aria-label="Apple Music"
-                  >
-                    <FaApple size={32} className={selectedPlaylist !== 'apple' ? 'group-hover:text-pink-500 dark:group-hover:text-pink-400 transition-colors' : ''} />
                   </button>
                 </div>
               )}
