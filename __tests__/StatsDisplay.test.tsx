@@ -17,15 +17,20 @@ describe('StatsDisplay attribution', () => {
 });
 
 describe('Language breakdown', () => {
-  it('renders the 2026 track totals and precise percentages', () => {
+  it('renders language track totals and precise percentages', () => {
     const container = document.createElement('div');
-    container.innerHTML = renderToStaticMarkup(<StatsDisplay stats={{ languages: stats2026.languages }} />);
+    container.innerHTML = renderToStaticMarkup(<StatsDisplay stats={{ languages: [
+      { language: 'English', count: 22 },
+      { language: 'Instrumental', count: 11 },
+      { language: 'French', count: 6 },
+      { language: 'Spanish', count: 1 },
+    ] }} />);
 
     expect(container.textContent).toContain('Language & Instrumental');
     expect(container.textContent).toContain('40TRACKS');
-    expect(container.textContent).toContain('English — 23 tracks (57.5%)');
+    expect(container.textContent).toContain('English — 22 tracks (55%)');
     expect(container.textContent).toContain('Instrumental — 11 tracks (27.5%)');
-    expect(container.textContent).toContain('French — 5 tracks (12.5%)');
+    expect(container.textContent).toContain('French — 6 tracks (15%)');
     expect(container.textContent).toContain('Spanish — 1 track (2.5%)');
   });
 

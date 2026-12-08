@@ -11,6 +11,9 @@
         "youtubeMusic": {
           "url": "https://music.youtube.com/playlist?list=PLBEheQQTBlwA"
         },
+        "youtube": {
+          "url": "https://www.youtube.com/watch?v=nWver4dsrY8&list=PLBEheQQTBlwA"
+        },
         "apple": {
           "url": "https://music.apple.com/ca/playlist/aa-2026-yes-yes-yes/pl.u-11zBBJYc8kXmB8l"
         }
@@ -49,6 +52,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=yEBO_xKfwN4&list=PLAOpNCH56R9lUw-2pXtiRhQPZQJcGwNot"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/my-top-40-of-2024/pl.u-aZb0ky9IPKL4vP3"
         }
       }
     },
@@ -63,6 +69,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=egwhbv2eKWs&list=PLAOpNCH56R9n2nTxDsN7mCVpH9_drfxGn"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/my-top-40-of-2023/pl.u-d2b0kMZTMbPEAM8"
         }
       }
     },
@@ -77,6 +86,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=LAQPoyoIlZk&list=PLAOpNCH56R9k8sGQykGpe-VXkDGWwe4QC"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/my-top-40-of-2022/pl.u-11zBXm1c8kXmB8l"
         }
       }
     },
@@ -91,6 +103,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=2Ez9LcaTMeU&list=PLAOpNCH56R9m_sZb4o8rDaVQwAMqLdeUL"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/my-top-40-of-2021/pl.u-d2b0kE0TMbPEAM8"
         }
       }
     },
@@ -105,6 +120,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=fIWOq8CPLk8&list=PLAOpNCH56R9lUJPzALBNmpIf-hxMrQwYM"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/my-top-40-of-2020/pl.u-aZb0kgrIPKL4vP3"
         }
       }
     },
@@ -119,6 +137,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=ZD6rXLXZOEI&list=PLAOpNCH56R9mlme33CLjz-50OhxqiainG"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/my-top-40-of-2019/pl.u-11zBXPbT8kXmB8l"
         }
       }
     },
@@ -133,6 +154,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=4hojZxybVkM&list=PLAOpNCH56R9kprOGWIAgt_VBLZvBqiO1M"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/russells-top-40-2018/pl.u-JPAZE7VFDR05jDV"
         }
       }
     },
@@ -147,6 +171,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=OyPtGLWzDww&list=PLAOpNCH56R9lzT8MteIsykG8Vw4cRxXTn"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/rt40-2017/pl.u-11zBX4mu8kXmB8l"
         }
       }
     },
@@ -161,6 +188,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=VamPNRm_AZI&list=PLAOpNCH56R9lJAvJGVnGAJwzrHFncgDKJ"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/rt45-2016/pl.u-11zBXDVU8kXmB8l"
         }
       }
     },
@@ -175,6 +205,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=LkOdDUwtso0&list=PLAOpNCH56R9mdXjfz4AV--DrJfG5stvhc"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/rt40-2015/pl.u-aZb0kG6IPKL4vP3"
         }
       }
     },
@@ -189,6 +222,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=5H4366ApcrE&list=PLAOpNCH56R9mm0mt2zDz7P6TsInAQx09t"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/rt40-2014/pl.u-d2b0kBjCMbPEAM8"
         }
       }
     },
@@ -203,6 +239,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=YL4AakRygU8&list=PLAOpNCH56R9kawuc2oNZxIE1jChisciQE"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/rt40-2013/pl.u-11zBXPaC8kXmB8l"
         }
       }
     },
@@ -217,6 +256,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=u0fk6syQ7iY&list=PLAOpNCH56R9nDjPnL0YfXF5HL33UR1HV7"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/rt40-2012/pl.u-JPAZERPTDR05jDV"
         }
       }
     },
@@ -231,6 +273,9 @@
         },
         "youtube": {
           "url": "https://www.youtube.com/watch?v=2j5w0g0yJE4&list=PLAOpNCH56R9ng_4lvhoVZEyLafqfVkuxr"
+        },
+        "apple": {
+          "url": "https://music.apple.com/ca/playlist/rt40-2011/pl.u-76oNljmsW9ozJWK"
         }
       }
     },
