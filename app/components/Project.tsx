@@ -1,6 +1,7 @@
 import ImageWrapper from './ImageWrapper';
 import Link from 'next/link';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { getImagePath } from '../lib/utils';
 
 interface ProjectProps {
   imageSrc: string;
@@ -13,6 +14,7 @@ interface ProjectProps {
   showLiveDemo?: boolean;
   liveDemoUrl?: string;
   projectUrl?: string;
+  tiledImageBackground?: boolean;
 }
 
 export default function Project({
@@ -26,17 +28,39 @@ export default function Project({
   showLiveDemo = false,
   liveDemoUrl,
   projectUrl,
+  tiledImageBackground = false,
 }: ProjectProps) {
+  const imagePath = getImagePath(imageSrc);
+  const image = (
+    <ImageWrapper
+      src={imageSrc}
+      alt={imageAlt}
+      fill
+      className="object-contain transition-transform duration-300 group-hover:scale-105"
+      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+    />
+  );
+
   return (
     <div className="group flex flex-col gap-4 bg-white dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800">
       <div className="relative w-full aspect-video rounded-lg overflow-hidden">
-        <ImageWrapper
-          src={imageSrc}
-          alt={imageAlt}
-          fill
-          className="object-contain transition-transform duration-300 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        />
+        {tiledImageBackground && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none opacity-20"
+            style={{
+              backgroundImage: `url("${imagePath}")`,
+              backgroundRepeat: 'repeat',
+              backgroundSize: '96px 96px',
+              backgroundPosition: 'center',
+            }}
+          />
+        )}
+        {projectUrl ? (
+          <Link href={projectUrl} className="absolute inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">
+            {image}
+          </Link>
+        ) : image}
       </div>
       <div className="flex flex-col gap-2">
         <h3 className="text-gray-900 dark:text-white text-xl font-bold">{title}</h3>

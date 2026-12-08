@@ -5,7 +5,8 @@
     "title": "My Annual Top 40",
     "description": "Explore my favorite songs from each year, with playlists across streaming services, personal reflections, lyrics, and listening statistics.",
     "skills": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redis", "Recharts"],
-    "projectUrl": "/top40"
+    "projectUrl": "/top40",
+    "tiledImageBackground": true
   },
   {
     "imageSrc": "brianstcyr_portfolio_700x416.webp",
