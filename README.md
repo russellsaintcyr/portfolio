@@ -10,4 +10,6 @@ The site requires a server-capable Next.js host (such as Vercel) for live Redis 
 
 To reproduce CI locally, run `npm ci && npx --no-install vitest run && npm run build`. Static export (`EXPORT_MODE=true`) is not supported by the server-backed routes.
 
+The 2025 and 2026 Top 40 pages load their numbered track listings from each year's `tracks.json`. The [2025 listing](app/data/top40/2025/tracks.json) follows the [Apple Music playlist](https://music.apple.com/ca/playlist/my-top-40-2025/pl.u-76oNl23sW9ozJWK) order; artwork, track links, albums, release years, and genres come from Apple's public playlist and iTunes catalog metadata. Languages were checked against Apple song-page excerpts and [LRCLIB](https://lrclib.net/), with English for Toronto's "Delirious" confirmed by the playlist owner. Multilingual tracks list both languages; wordless tracks are categorized as Instrumental. Catalog release years describe the listed recordings and may differ from the separately maintained stats.
+
 [Google Analytics](https://developers.google.com/analytics) for tracking website traffic and [Microsoft Clarity](https://clarity.microsoft.com/) for session recordings and heatmaps.
