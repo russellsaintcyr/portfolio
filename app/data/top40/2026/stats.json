@@ -1,9 +1,9 @@
 {
   "attribution": "Track details from the supplied 2026 playlist breakdown; language counts from the supplied chart.",
   "languages": [
-    { "language": "English", "count": 23 },
+    { "language": "English", "count": 22 },
     { "language": "Instrumental", "count": 11 },
-    { "language": "French", "count": 5 },
+    { "language": "French", "count": 6 },
     { "language": "Spanish", "count": 1 }
   ],
   "yearOfRelease": [
